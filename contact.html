@@ -45,15 +45,14 @@
             <div class="row py-2">
                 <div class="col-md-6">
                     <small class="text-white-50"><i class="fas fa-envelope me-2"></i>contact@curencarebd.com</small>
-                    <small class="text-white-50 ms-4"><i class="fas fa-phone me-2"></i>0190 234 7166</small>
-                    <small class="text-white-50 ms-3"><i class="fas fa-phone me-2"></i>0193 693 3404</small>
+                    <small class="text-white-50 ms-4"><i class="fas fa-phone me-2"></i>+8801902347166</small>
+                    <small class="text-white-50 ms-3"><i class="fas fa-phone me-2"></i>01601347166</small>
                 </div>
                 <div class="col-md-6 text-end">
                     <small class="text-white-50"><i class="fas fa-clock me-2"></i>Sun – Thu: 10:00 AM – 6:00 PM</small>
                     <a href="https://www.facebook.com/curencarechannel" target="_blank" class="text-white-50 ms-3"><i class="fab fa-facebook-f"></i></a>
                     <a href="#" class="text-white-50 ms-2"><i class="fab fa-instagram"></i></a>
                     <a href="#" class="text-white-50 ms-2"><i class="fab fa-youtube"></i></a>
-                    <a href="#" class="text-white-50 ms-2"><i class="fab fa-linkedin-in"></i></a>
                 </div>
             </div>
         </div>
@@ -75,6 +74,7 @@
                     <a href="about.html" class="nav-item nav-link">About</a>
                     <a href="service.html" class="nav-item nav-link">Services</a>
                     <a href="gallery.html" class="nav-item nav-link">Gallery</a>
+                    <a href="recent-projects.html" class="nav-item nav-link">Recent Projects</a>
                     <a href="appointment.html" class="nav-item nav-link">Appointment</a>
                     <a href="contact.html" class="nav-item nav-link active">Contact</a>
                 </div>
@@ -113,7 +113,7 @@
                     <div class="cnc-card text-center h-100">
                         <div class="cnc-card-icon accent mx-auto"><i class="fas fa-phone-alt"></i></div>
                         <h4>Call Us</h4>
-                        <p class="mb-0">0190 234 7166<br>0193 693 3404<br>Sun – Thu: 10AM – 6PM</p>
+                        <p class="mb-0">+8801902347166<br>01601347166<br>Sun – Thu: 10AM – 6PM</p>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
@@ -144,37 +144,36 @@
                     <h2 class="section-title">Let's Start a Conversation</h2>
                     <p class="mb-4">Tell us about your healthcare business and marketing goals. We'll get back to you within 24 hours with a free consultation plan.</p>
 
-                    <form>
+                    <form onsubmit="sendToWhatsApp(event)">
                         <div class="row g-3">
                             <div class="col-md-6">
                                 <div class="form-floating">
-                                    <input type="text" class="form-control" id="contactName" placeholder="Your Name" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;">
+                                    <input type="text" class="form-control" id="contactName" placeholder="Your Name" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;" required>
                                     <label for="contactName"><i class="fas fa-user me-2" style="color:var(--clr-primary);"></i>Your Name</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-floating">
-                                    <input type="email" class="form-control" id="contactEmail" placeholder="Your Email" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;">
+                                    <input type="email" class="form-control" id="contactEmail" placeholder="Your Email" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;" required>
                                     <label for="contactEmail"><i class="fas fa-envelope me-2" style="color:var(--clr-primary);"></i>Your Email</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-floating">
-                                    <input type="tel" class="form-control" id="contactPhone" placeholder="Phone Number" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;">
+                                    <input type="tel" class="form-control" id="contactPhone" placeholder="Phone Number" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;" required>
                                     <label for="contactPhone"><i class="fas fa-phone me-2" style="color:var(--clr-primary);"></i>Phone Number</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-floating">
-                                    <select class="form-select" id="contactService" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;">
+                                    <select class="form-select" id="contactService" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;" required>
                                         <option selected disabled>Choose a Service</option>
                                         <option>Social Media Marketing</option>
                                         <option>Brand Identity Design</option>
                                         <option>Website Development</option>
                                         <option>Video &amp; Content Creation</option>
-                                        <option>SEO &amp; Local Visibility</option>
-                                        <option>Paid Advertising</option>
                                         <option>Medical Photography</option>
+                                        <option>Paid Advertising</option>
                                         <option>Email Marketing</option>
                                         <option>Full Digital Marketing Suite</option>
                                         <option>Other</option>
@@ -184,18 +183,18 @@
                             </div>
                             <div class="col-12">
                                 <div class="form-floating">
-                                    <input type="text" class="form-control" id="contactBusiness" placeholder="Business Name" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;">
+                                    <input type="text" class="form-control" id="contactBusiness" placeholder="Business Name" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;" required>
                                     <label for="contactBusiness"><i class="fas fa-hospital me-2" style="color:var(--clr-primary);"></i>Business / Clinic Name</label>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-floating">
-                                    <textarea class="form-control" id="contactMessage" placeholder="Your Message" style="height:160px;border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;"></textarea>
+                                    <textarea class="form-control" id="contactMessage" placeholder="Your Message" style="height:160px;border:2px solid var(--clr-border);border-radius:var(--radius-md);background:#fff;" required></textarea>
                                     <label for="contactMessage"><i class="fas fa-comment-dots me-2" style="color:var(--clr-primary);"></i>Tell us about your project...</label>
                                 </div>
                             </div>
                             <div class="col-12">
-                                <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane me-2"></i>Send Message</button>
+                                <button class="btn btn-primary" type="submit"><i class="fas fa-paper-plane me-2"></i>Send via WhatsApp</button>
                             </div>
                         </div>
                     </form>
@@ -211,8 +210,8 @@
                                 <div style="width:44px;height:44px;min-width:44px;border-radius:50%;background:rgba(255,59,59,.1);display:flex;align-items:center;justify-content:center;"><i class="fas fa-phone" style="color:var(--clr-primary);"></i></div>
                                 <div>
                                     <small style="color:var(--clr-neutral);font-size:.78rem;">Phone</small>
-                                    <h6 style="font-size:.88rem;margin-bottom:0;">0190 234 7166</h6>
-                                    <small style="font-size:.78rem;color:var(--clr-neutral);">0193 693 3404</small>
+                                    <h6 style="font-size:.88rem;margin-bottom:0;">+8801902347166</h6>
+                                    <small style="font-size:.78rem;color:var(--clr-neutral);">01601347166</small>
                                 </div>
                             </div>
 
@@ -243,8 +242,9 @@
                             <div class="d-flex align-items-center gap-3">
                                 <div style="width:44px;height:44px;min-width:44px;border-radius:50%;background:rgba(255,59,59,.1);display:flex;align-items:center;justify-content:center;"><i class="fas fa-map-marker-alt" style="color:var(--clr-primary);"></i></div>
                                 <div>
-                                    <small style="color:var(--clr-neutral);font-size:.78rem;">Location</small>
-                                    <h6 style="font-size:.88rem;margin-bottom:0;">Dhaka, Bangladesh</h6>
+                                    <small style="color:var(--clr-neutral);font-size:.78rem;">Office Location</small>
+                                    <h6 style="font-size:.88rem;margin-bottom:0;">House 63, Road 3</h6>
+                                    <small style="font-size:.78rem;color:var(--clr-neutral);">Janata Housing Society, Ring Road, Adabor, Dhaka</small>
                                 </div>
                             </div>
                         </div>
@@ -340,15 +340,13 @@
                             <p class="mb-0" style="color:rgba(255,255,255,.5);font-size:.88rem;"><i class="fas fa-envelope me-2" style="color:var(--clr-primary);"></i>contact@curencarebd.com</p>
                         </div>
                         <div class="col-auto">
-                            <p class="mb-0" style="color:rgba(255,255,255,.5);font-size:.88rem;"><i class="fas fa-phone me-2" style="color:var(--clr-primary);"></i> 0190 234 7166 | 0193 693 3404</p>
+                            <p class="mb-0" style="color:rgba(255,255,255,.5);font-size:.88rem;"><i class="fas fa-phone me-2" style="color:var(--clr-primary);"></i> +8801902347166 | 01601347166</p>
                         </div>
                     </div>
                     <div class="d-flex gap-2 footer-social">
                         <a href="https://www.facebook.com/curencarechannel" target="_blank"><i class="fab fa-facebook-f"></i></a>
                         <a href="#"><i class="fab fa-instagram"></i></a>
                         <a href="#"><i class="fab fa-youtube"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-6 ps-lg-5">
@@ -391,6 +389,30 @@
     <script src="lib/counterup/counterup.min.js"></script>
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="js/main.js"></script>
+
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const phone = document.getElementById('contactPhone').value;
+            const service = document.getElementById('contactService').value;
+            const business = document.getElementById('contactBusiness').value;
+            const message = document.getElementById('contactMessage').value;
+
+            if (!name || !email || !phone || !service || !business || !message) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const whatsappMessage = `Hello Cure n Care Team!%0A%0A*NEW INQUIRY FROM:*%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0ABusiness: ${business}%0AService Needed: ${service}%0A%0A*Message:*%0A${message}`;
+
+            const whatsappURL = `https://wa.me/+88+8801902347166?text=${whatsappMessage}`;
+
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
 
 </body>
 

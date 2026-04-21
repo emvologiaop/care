@@ -45,15 +45,14 @@
             <div class="row py-2">
                 <div class="col-md-6">
                     <small class="text-white-50"><i class="fas fa-envelope me-2"></i>contact@curencarebd.com</small>
-                    <small class="text-white-50 ms-4"><i class="fas fa-phone me-2"></i>0190 234 7166</small>
-                    <small class="text-white-50 ms-3"><i class="fas fa-phone me-2"></i>0193 693 3404</small>
+                    <small class="text-white-50 ms-4"><i class="fas fa-phone me-2"></i>01902347166</small>
+                    <small class="text-white-50 ms-3"><i class="fas fa-phone me-2"></i>01601347166</small>
                 </div>
                 <div class="col-md-6 text-end">
                     <small class="text-white-50"><i class="fas fa-clock me-2"></i>Sun – Thu: 10:00 AM – 6:00 PM</small>
                     <a href="https://www.facebook.com/curencarechannel" target="_blank" class="text-white-50 ms-3"><i class="fab fa-facebook-f"></i></a>
                     <a href="#" class="text-white-50 ms-2"><i class="fab fa-instagram"></i></a>
                     <a href="#" class="text-white-50 ms-2"><i class="fab fa-youtube"></i></a>
-                    <a href="#" class="text-white-50 ms-2"><i class="fab fa-linkedin-in"></i></a>
                 </div>
             </div>
         </div>
@@ -75,6 +74,7 @@
                     <a href="about.html" class="nav-item nav-link">About</a>
                     <a href="service.html" class="nav-item nav-link">Services</a>
                     <a href="gallery.html" class="nav-item nav-link">Gallery</a>
+                    <a href="recent-projects.html" class="nav-item nav-link">Recent Projects</a>
                     <a href="appointment.html" class="nav-item nav-link active">Appointment</a>
                     <a href="contact.html" class="nav-item nav-link">Contact</a>
                 </div>
@@ -120,7 +120,7 @@
                         <div class="cnc-card-icon accent mx-auto"><i class="fab fa-whatsapp"></i></div>
                         <h4>WhatsApp</h4>
                         <p>Quick chat on WhatsApp. Perfect for fast responses and sharing references.</p>
-                        <a class="btn btn-outline-primary btn-sm w-100" href="#"><i class="fab fa-whatsapp me-2"></i>Chat on WhatsApp</a>
+                        <a class="btn btn-outline-primary btn-sm w-100" href="https://wa.me/+8801902347166"><i class="fab fa-whatsapp me-2"></i>Chat on WhatsApp</a>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
@@ -128,8 +128,8 @@
                         <div class="cnc-card-icon mx-auto"><i class="fas fa-phone-alt"></i></div>
                         <h4>Phone Call</h4>
                         <p>Prefer talking? Give us a call during business hours for an immediate discussion.</p>
-                        <a class="btn btn-outline-primary btn-sm w-100 mb-2" href="tel:01902347166"><i class="fas fa-phone me-2"></i>0190 234 7166</a>
-                        <a class="btn btn-outline-primary btn-sm w-100" href="tel:01936933404"><i class="fas fa-phone me-2"></i>0193 693 3404</a>
+                        <a class="btn btn-outline-primary btn-sm w-100 mb-2" href="tel:01902347166"><i class="fas fa-phone me-2"></i>01902347166</a>
+                        <a class="btn btn-outline-primary btn-sm w-100" href="tel:01601347166"><i class="fas fa-phone me-2"></i>01601347166</a>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.4s">
@@ -187,35 +187,35 @@
                 <div class="col-lg-6 wow fadeIn" data-wow-delay="0.4s">
                     <div style="background:#fff;border-radius:var(--radius-lg);padding:35px;border:1px solid var(--clr-border);">
                         <h4 style="color:var(--clr-heading);margin-bottom:25px;"><i class="fas fa-calendar-check me-2" style="color:var(--clr-primary);"></i>Consultation Request</h4>
-                        <form>
+                        <form onsubmit="sendAppointmentToWhatsApp(event)">
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <input type="text" class="form-control" id="apptName" placeholder="Full Name" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);">
+                                        <input type="text" class="form-control" id="apptName" placeholder="Full Name" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);" required>
                                         <label for="apptName">Full Name *</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <input type="email" class="form-control" id="apptEmail" placeholder="Email Address" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);">
+                                        <input type="email" class="form-control" id="apptEmail" placeholder="Email Address" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);" required>
                                         <label for="apptEmail">Email Address *</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <input type="tel" class="form-control" id="apptPhone" placeholder="Phone Number" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);">
+                                        <input type="tel" class="form-control" id="apptPhone" placeholder="Phone Number" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);" required>
                                         <label for="apptPhone">Phone Number *</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <input type="text" class="form-control" id="apptBusiness" placeholder="Business Name" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);">
+                                        <input type="text" class="form-control" id="apptBusiness" placeholder="Business Name" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);" required>
                                         <label for="apptBusiness">Business / Clinic Name</label>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div class="form-floating">
-                                        <select class="form-select" id="apptType" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);">
+                                        <select class="form-select" id="apptType" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);" required>
                                             <option selected disabled>Select Business Type</option>
                                             <option>Solo Practitioner / Doctor</option>
                                             <option>Small Clinic</option>
@@ -245,13 +245,13 @@
                                 </div>
                                 <div class="col-12">
                                     <div class="form-floating">
-                                        <select class="form-select" id="apptService" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);">
+                                        <select class="form-select" id="apptService" style="border:2px solid var(--clr-border);border-radius:var(--radius-md);" required>
                                             <option selected disabled>What do you need help with?</option>
                                             <option>Social Media Marketing</option>
                                             <option>Brand Identity Design</option>
                                             <option>Website Development</option>
                                             <option>Video &amp; Content Creation</option>
-                                            <option>SEO &amp; Local Visibility</option>
+                                            <option>Medical Photography</option>
                                             <option>Paid Advertising</option>
                                             <option>Full Digital Marketing Suite</option>
                                             <option>Not sure — need guidance</option>
@@ -261,12 +261,12 @@
                                 </div>
                                 <div class="col-12">
                                     <div class="form-floating">
-                                        <textarea class="form-control" id="apptMessage" placeholder="Tell us about your goals" style="height:120px;border:2px solid var(--clr-border);border-radius:var(--radius-md);"></textarea>
+                                        <textarea class="form-control" id="apptMessage" placeholder="Tell us about your goals" style="height:120px;border:2px solid var(--clr-border);border-radius:var(--radius-md);" required></textarea>
                                         <label for="apptMessage">Tell us about your goals...</label>
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <button class="btn btn-primary w-100" type="submit"><i class="fas fa-calendar-check me-2"></i>Request Free Consultation</button>
+                                    <button class="btn btn-primary w-100" type="submit"><i class="fab fa-whatsapp me-2"></i>Request via WhatsApp</button>
                                 </div>
                                 <div class="col-12">
                                     <p class="text-center mb-0" style="font-size:.8rem;color:var(--clr-neutral);"><i class="fas fa-lock me-1"></i>Your information is secure and will never be shared.</p>
@@ -347,15 +347,13 @@
                             <p class="mb-0" style="color:rgba(255,255,255,.5);font-size:.88rem;"><i class="fas fa-envelope me-2" style="color:var(--clr-primary);"></i>contact@curencarebd.com</p>
                         </div>
                         <div class="col-auto">
-                            <p class="mb-0" style="color:rgba(255,255,255,.5);font-size:.88rem;"><i class="fas fa-phone me-2" style="color:var(--clr-primary);"></i> 0190 234 7166 | 0193 693 3404</p>
+                            <p class="mb-0" style="color:rgba(255,255,255,.5);font-size:.88rem;"><i class="fas fa-phone me-2" style="color:var(--clr-primary);"></i> 01902347166 | 01601347166</p>
                         </div>
                     </div>
                     <div class="d-flex gap-2 footer-social">
                         <a href="https://www.facebook.com/curencarechannel" target="_blank"><i class="fab fa-facebook-f"></i></a>
                         <a href="#"><i class="fab fa-instagram"></i></a>
                         <a href="#"><i class="fab fa-youtube"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
                 <div class="col-lg-6 ps-lg-5">
@@ -398,6 +396,32 @@
     <script src="lib/counterup/counterup.min.js"></script>
     <script src="lib/owlcarousel/owl.carousel.min.js"></script>
     <script src="js/main.js"></script>
+
+    <script>
+        function sendAppointmentToWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('apptName').value;
+            const email = document.getElementById('apptEmail').value;
+            const phone = document.getElementById('apptPhone').value;
+            const business = document.getElementById('apptBusiness').value;
+            const businessType = document.getElementById('apptType').value;
+            const budget = document.getElementById('apptBudget').value || 'Not specified';
+            const service = document.getElementById('apptService').value;
+            const message = document.getElementById('apptMessage').value;
+
+            if (!name || !email || !phone || !business || !businessType || !service || !message) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            const whatsappMessage = `Hello Cure n Care Team!%0A%0A*CONSULTATION REQUEST*%0A%0AName: ${name}%0AEmail: ${email}%0APhone: ${phone}%0A%0ABusiness: ${business}%0ABusiness Type: ${businessType}%0AMonthly Budget: ${budget}%0AService Needed: ${service}%0A%0A*Message:*%0A${message}`;
+
+            const whatsappURL = `https://wa.me/+8801902347166?text=${whatsappMessage}`;
+
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
 
 </body>
 

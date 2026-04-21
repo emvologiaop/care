@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Recent Projects & Portfolios - Cure n Care</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="healthcare portfolio, medical projects, doctor portfolios, clinic case studies" name="keywords">
+    <meta content="Explore our recent healthcare projects and professional portfolios showcasing successful medical campaign and brand collaborations." name="description">
+
+    <!-- Favicon -->
+    <link href="img/images/favicon.png" rel="icon" type="image/png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + Template CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #fff;
+        }
+
+        .project-card {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(15, 76, 129, 0.06);
+            margin-bottom: 30px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card:hover {
+            box-shadow: 0 8px 25px rgba(15, 76, 129, 0.12);
+            transform: translateY(-3px);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #0F4C81 0%, #1A6BB5 100%);
+            padding: 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid #FF3B3B;
+        }
+
+        .project-header:hover {
+            background: linear-gradient(135deg, #0a3559 0%, #124a8a 100%);
+        }
+
+        .project-title {
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .project-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FF3B3B;
+            font-size: 20px;
+        }
+
+        .project-stats {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        .toggle-icon {
+            color: #fff;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card.expanded .toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* GALLERY GRID - WINDOWS STACKING */
+        .gallery-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .project-card.expanded .gallery-container {
+            max-height: 2000px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            padding: 24px;
+            background: #f9f9f9;
+            position: relative;
+        }
+
+        /* WINDOWS STACKED EFFECT - 4 MAIN IMAGES */
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #fff;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 12px rgba(15, 76, 129, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+
+        /* STACKING EFFECT - ONLY WHEN COLLAPSED */
+        .gallery-item:nth-child(1) {
+            z-index: 4;
+            transform: translate(0, 0) rotate(0deg);
+            box-shadow: 0 4px 12px rgba(15, 76, 129, 0.08);
+        }
+
+        .gallery-item:nth-child(2) {
+            z-index: 3;
+            transform: translate(6px, 6px) rotate(1deg);
+            box-shadow: 0 3px 10px rgba(15, 76, 129, 0.06);
+        }
+
+        .gallery-item:nth-child(3) {
+            z-index: 2;
+            transform: translate(12px, 12px) rotate(2deg);
+            box-shadow: 0 2px 8px rgba(15, 76, 129, 0.04);
+        }
+
+        .gallery-item:nth-child(4) {
+            z-index: 1;
+            transform: translate(18px, 18px) rotate(3deg);
+            box-shadow: 0 1px 4px rgba(15, 76, 129, 0.02);
+        }
+
+        /* HIDE ITEMS 5+ WHEN COLLAPSED */
+        .gallery-item:nth-child(n+5) {
+            display: none;
+        }
+
+        /* WHEN EXPANDED - SHOW ALL ITEMS IN NORMAL GRID */
+        .project-card.expanded .gallery-item {
+            transform: translate(0, 0) rotate(0deg) !important;
+            z-index: 1 !important;
+            box-shadow: 0 4px 12px rgba(15, 76, 129, 0.08) !important;
+        }
+
+        .project-card.expanded .gallery-item:nth-child(n+5) {
+            display: flex;
+        }
+
+        .gallery-item:hover {
+            transform: translate(0, 0) rotate(0deg) !important;
+            z-index: 10 !important;
+            box-shadow: 0 12px 30px rgba(15, 76, 129, 0.15) !important;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+            filter: brightness(0.95);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(15, 76, 129, 0.8) 0%, rgba(255, 59, 59, 0.6) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            gap: 8px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        /* VIEW ALL BUTTON */
+        .view-all-btn {
+            display: flex;
+            justify-content: center;
+            padding: 12px 24px;
+            background: #0F4C81;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 24px 24px;
+            width: calc(100% - 48px);
+            gap: 8px;
+            align-items: center;
+        }
+
+        .view-all-btn:hover {
+            background: #1a5aa8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 76, 129, 0.2);
+        }
+
+        .project-card.expanded .view-all-btn {
+            display: none;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            background: rgba(255, 59, 59, 0.2);
+            border: 2px solid rgba(255, 59, 59, 0.5);
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .lightbox-close:hover {
+            background: #FF3B3B;
+            border-color: #FF3B3B;
+            transform: rotate(90deg);
+        }
+
+        @media (max-width: 768px) {
+            .project-title {
+                font-size: 1.1rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                padding: 16px;
+            }
+
+            .gallery-item:nth-child(2) {
+                transform: translate(4px, 4px) rotate(0.5deg);
+            }
+
+            .gallery-item:nth-child(3) {
+                transform: translate(8px, 8px) rotate(1deg);
+            }
+
+            .gallery-item:nth-child(4) {
+                transform: translate(12px, 12px) rotate(1.5deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SPINNER -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow" style="width: 3rem; height: 3rem; color: var(--clr-primary);" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+
+    <!-- TOPBAR -->
+    <div class="container-fluid d-none d-lg-block" style="background: #0F4C81;">
+        <div class="container">
+            <div class="row py-2">
+                <div class="col-md-6">
+                    <small class="text-white-50"><i class="fas fa-envelope me-2"></i>contact@curencarebd.com</small>
+                    <small class="text-white-50 ms-4"><i class="fas fa-phone me-2"></i>+8801902347166</small>
+                    <small class="text-white-50 ms-3"><i class="fas fa-phone me-2"></i>+8801601347166</small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-white-50"><i class="fas fa-clock me-2"></i>Sun – Thu: 10:00 AM – 6:00 PM</small>
+                    <a href="https://www.facebook.com/curencarechannel" target="_blank" class="text-white-50 ms-3"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white-50 ms-2"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="text-white-50 ms-2"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="container-fluid sticky-top p-0" style="z-index: 100; background: #fff;">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <a href="index.html" class="navbar-brand me-0">
+                <h1 class="mb-0"><img src="img/global.png" alt="Cure n Care" class="brand-logo"> <span class="brand-text">Cure n Care</span></h1>
+            </a>
+            <button type="button" class="navbar-toggler me-3" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav mx-auto">
+                    <a href="index.html" class="nav-item nav-link">Home</a>
+                    <a href="about.html" class="nav-item nav-link">About</a>
+                    <a href="service.html" class="nav-item nav-link">Services</a>
+                    <a href="gallery.html" class="nav-item nav-link">Gallery</a>
+                    <a href="recent-projects.html" class="nav-item nav-link active">Recent Projects</a>
+                    <a href="appointment.html" class="nav-item nav-link">Appointment</a>
+                    <a href="contact.html" class="nav-item nav-link">Contact</a>
+                </div>
+                <a class="btn btn-primary btn-sm me-3" href="contact.html"><i class="fas fa-paper-plane me-2"></i>Get Started</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div class="container">
+            <div class="text-center py-5">
+                <h1 class="display-4" style="font-weight: 800; margin-bottom: 15px;">Recent Projects</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center mb-0">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item active">Recent Projects</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROJECTS SECTION -->
+    <div class="container-fluid py-5" style="background: #fff;">
+        <div class="container">
+            <div style="max-width: 900px; margin: 0 auto;">
+
+                <!-- Dr. Jannatul Sharmin Joarder -->
+                <div class="project-card wow fadeIn" data-wow-delay="0.1s">
+                    <div class="project-header" onclick="toggleProject(this)">
+                        <div>
+                            <h3 class="project-title">
+                                <div class="project-icon"><i class="fas fa-user-md"></i></div>
+                                Dr. Jannatul Sharmin Joarder
+                            </h3>
+                            <div class="project-stats">7 Projects • Healthcare Expert</div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="gallery-container">
+                        <div class="gallery-grid">
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Jannatul1.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Jannatul2.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Jannatul3.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Jannatul4.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Jannatul5.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Jannatul6.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Jannatul7.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                        </div>
+                        <button class="view-all-btn" onclick="toggleProject(this.closest('.project-card').querySelector('.project-header'))">
+                            <i class="fas fa-plus"></i> View All 7 Projects
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dr. Rubaiyat Ferdush -->
+                <div class="project-card wow fadeIn" data-wow-delay="0.2s">
+                    <div class="project-header" onclick="toggleProject(this)">
+                        <div>
+                            <h3 class="project-title">
+                                <div class="project-icon"><i class="fas fa-user-md"></i></div>
+                                Dr. Rubaiyat Ferdush
+                            </h3>
+                            <div class="project-stats">9 Projects • Psychiatrist</div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="gallery-container">
+                        <div class="gallery-grid">
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Rubaiyat1.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Rubaiyat2.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Rubaiyat3.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Rubaiyat4.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Rubaiyat5.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Rubaiyat6.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Rubaiyat7.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Rubaiyat8.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Rubaiyat9.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                        </div>
+                        <button class="view-all-btn" onclick="toggleProject(this.closest('.project-card').querySelector('.project-header'))">
+                            <i class="fas fa-plus"></i> View All 9 Projects
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dr. Farzana Sharmin Shuvra -->
+                <div class="project-card wow fadeIn" data-wow-delay="0.3s">
+                    <div class="project-header" onclick="toggleProject(this)">
+                        <div>
+                            <h3 class="project-title">
+                                <div class="project-icon"><i class="fas fa-user-md"></i></div>
+                                Dr. Farzana Sharmin Shuvra
+                            </h3>
+                            <div class="project-stats">8 Projects • Medical Professional</div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="gallery-container">
+                        <div class="gallery-grid">
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/farzana1.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/farzana2.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/farzana3.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/farzana4.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/farzana5.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/farzana6.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/farzana7.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/farzana8.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                        </div>
+                        <button class="view-all-btn" onclick="toggleProject(this.closest('.project-card').querySelector('.project-header'))">
+                            <i class="fas fa-plus"></i> View All 8 Projects
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dr. Shantonu Kumar -->
+                <div class="project-card wow fadeIn" data-wow-delay="0.4s">
+                    <div class="project-header" onclick="toggleProject(this)">
+                        <div>
+                            <h3 class="project-title">
+                                <div class="project-icon"><i class="fas fa-user-md"></i></div>
+                                Dr. Shantonu Kumar - Vasculocare
+                            </h3>
+                            <div class="project-stats">9 Projects • Vascular Care</div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="gallery-container">
+                        <div class="gallery-grid">
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Shantonu1.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Shantonu2.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Shantonu3.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Shantonu4.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Shantonu5.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Shantonu6.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Shantonu7.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Shantonu8.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/Shantonu9.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                        </div>
+                        <button class="view-all-btn" onclick="toggleProject(this.closest('.project-card').querySelector('.project-header'))">
+                            <i class="fas fa-plus"></i> View All 9 Projects
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Priyanka Dental Care -->
+                <div class="project-card wow fadeIn" data-wow-delay="0.5s">
+                    <div class="project-header" onclick="toggleProject(this)">
+                        <div>
+                            <h3 class="project-title">
+                                <div class="project-icon"><i class="fas fa-tooth"></i></div>
+                                Priyanka Dental Care
+                            </h3>
+                            <div class="project-stats">6 Projects • Dental Excellence</div>
+                        </div>
+                        <i class="fas fa-chevron-down toggle-icon"></i>
+                    </div>
+                    <div class="gallery-container">
+                        <div class="gallery-grid">
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/priyanka1.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/priyanka2.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/priyanka3.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/priyanka4.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/priyanka5.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                            <div class="gallery-item" onclick="openLightbox(event)">
+                                <img src="img/portfolio/priyanka6.jpg" alt="Project">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                            </div>
+                        </div>
+                        <button class="view-all-btn" onclick="toggleProject(this.closest('.project-card').querySelector('.project-header'))">
+                            <i class="fas fa-plus"></i> View All 6 Projects
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="container-fluid py-5" style="background: #0F4C81;">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-white mb-3" style="font-weight: 700;">Cure n Care</h4>
+                    <p class="text-white-50" style="font-size: 0.9rem;">Healthcare marketing & branding agency dedicated to supporting medical professionals.</p>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-white mb-3" style="font-weight: 700;">Quick Links</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white-50 text-decoration-none d-block mb-2">Home</a></li>
+                        <li><a href="about.html" class="text-white-50 text-decoration-none d-block mb-2">About</a></li>
+                        <li><a href="service.html" class="text-white-50 text-decoration-none d-block mb-2">Services</a></li>
+                        <li><a href="recent-projects.html" class="text-white-50 text-decoration-none d-block">Recent Projects</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-white mb-3" style="font-weight: 700;">Services</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="service.html" class="text-white-50 text-decoration-none d-block mb-2">Social Media Management</a></li>
+                        <li><a href="service.html" class="text-white-50 text-decoration-none d-block mb-2">Brand Design</a></li>
+                        <li><a href="service.html" class="text-white-50 text-decoration-none d-block">Content Creation</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="text-white mb-3" style="font-weight: 700;">Contact</h4>
+                    <p class="text-white-50 mb-2"><i class="fas fa-phone me-2"></i>+8801902347166</p>
+                    <p class="text-white-50"><i class="fas fa-envelope me-2"></i>contact@curencarebd.com</p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 25px 0;">
+            <div class="text-center">
+                <p class="text-white-50 mb-0">&copy; 2024 Cure n Care. All Rights Reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+            <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        </div>
+    </div>
+
+    <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <script>
+        function toggleProject(header) {
+            const card = header.closest('.project-card');
+            card.classList.toggle('expanded');
+        }
+
+        function openLightbox(event) {
+            event.stopPropagation();
+            const img = event.currentTarget.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox(event) {
+            if (event) event.stopPropagation();
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+
+</html>
