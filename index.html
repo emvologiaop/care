@@ -27,6 +27,107 @@
     <!-- Bootstrap + Template CSS -->
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .pro-card {
+            border: 1px solid var(--clr-border);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 10px 25px rgba(15, 76, 129, 0.08);
+            margin-bottom: 24px;
+            transition: 0.25s ease;
+        }
+
+        .pro-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(15, 76, 129, 0.14);
+        }
+
+        .pro-card-head {
+            background: linear-gradient(130deg, #0f4c81 0%, #1f6cb4 100%);
+            color: #fff;
+            padding: 20px 24px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pro-card-head h4 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff !important;
+        }
+
+        .pro-badge {
+            background: #1ea75a;
+            color: #fff;
+            border-radius: 20px;
+            padding: 3px 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin-left: 10px;
+        }
+
+        .pro-card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+            background: linear-gradient(140deg, #0b3f6d 0%, #16558e 100%);
+        }
+
+        .pro-card.expanded .pro-card-body {
+            max-height: 820px;
+        }
+
+        .pro-card-body-inner {
+            padding: 18px;
+        }
+
+        .pro-card-body-inner p {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .pro-preview-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--clr-border);
+        }
+
+        .pro-detail-btn {
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            color: #fff;
+            background: transparent;
+            border-radius: 30px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            padding: 9px 16px;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s ease;
+        }
+
+        .pro-detail-btn:hover {
+            border-color: #fff;
+            background: #fff;
+            color: #0f4c81;
+        }
+
+        .pro-toggle-icon {
+            font-size: 1rem;
+            transition: transform 0.25s ease;
+        }
+
+        .pro-card.expanded .pro-toggle-icon {
+            transform: rotate(180deg);
+        }
+    </style>
 </head>
 
 <body>
@@ -385,59 +486,83 @@
                 <p class="section-desc">Explore stunning portfolios from our happy recent clients and medical experts.</p>
             </div>
 
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.1s">
-                    <div class="img-card h-100">
-                        <div class="img-card-img">
-                            <img src="img/portfolio/Jannatul1.jpg" alt="Dr. Sajia Fatema Zafar">
-                            <div class="img-card-overlay"><span>Gynecology</span></div>
-                        </div>
-                        <div class="img-card-body">
-                            <h5>Dr. Sajia Fatema Zafar <span class="badge bg-success ms-1">Recent</span></h5>
-                            <p>Infertility and IVF specialist with advanced clinical expertise.</p>
-                            <a href="project-1.html" style="display:inline-block;margin-top:10px;padding:8px 14px;border:1px solid rgba(15,76,129,.4);border-radius:25px;color:#0F4C81;text-decoration:none;font-weight:700;font-size:.82rem;background:transparent;">Tap to see detail</a>
+            <div style="max-width: 980px; margin: 0 auto;">
+                <div class="pro-card wow fadeIn" data-wow-delay="0.1s">
+                    <div class="pro-card-head" onclick="toggleProject(this)">
+                        <h4>Dr. Sajia Fatema Zafar <span class="pro-badge">Recent</span></h4>
+                        <i class="fas fa-chevron-down pro-toggle-icon"></i>
+                    </div>
+                    <div class="pro-card-body">
+                        <div class="pro-card-body-inner row g-3 align-items-center">
+                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/Jannatul1.jpg" alt="Dr. Sajia Fatema Zafar"></div>
+                            <div class="col-md-7">
+                                <p class="mb-3">Infertility and IVF specialist with advanced gynecology and obstetrics expertise.</p>
+                                <a href="project-1.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.2s">
-                    <div class="img-card h-100">
-                        <div class="img-card-img">
-                            <img src="img/portfolio/Rubaiyat1.jpg" alt="Dr. Maisha Ridwana">
-                            <div class="img-card-overlay"><span>Dermatology</span></div>
-                        </div>
-                        <div class="img-card-body">
-                            <h5>Dr. Maisha Ridwana <span class="badge bg-success ms-1">Recent</span></h5>
-                            <p>Aesthetic and dermato-laser specialist for skin care treatment.</p>
-                            <a href="project-2.html" style="display:inline-block;margin-top:10px;padding:8px 14px;border:1px solid rgba(15,76,129,.4);border-radius:25px;color:#0F4C81;text-decoration:none;font-weight:700;font-size:.82rem;background:transparent;">Tap to see detail</a>
+                <div class="pro-card wow fadeIn" data-wow-delay="0.15s">
+                    <div class="pro-card-head" onclick="toggleProject(this)">
+                        <h4>Dr. Maisha Ridwana <span class="pro-badge">Recent</span></h4>
+                        <i class="fas fa-chevron-down pro-toggle-icon"></i>
+                    </div>
+                    <div class="pro-card-body">
+                        <div class="pro-card-body-inner row g-3 align-items-center">
+                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/Rubaiyat1.jpg" alt="Dr. Maisha Ridwana"></div>
+                            <div class="col-md-7">
+                                <p class="mb-3">Aesthetic specialist and dermato-laser surgeon focused on modern skin care treatments.</p>
+                                <a href="project-2.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
-                    <div class="img-card h-100">
-                        <div class="img-card-img">
-                            <img src="img/portfolio/farzana1.jpg" alt="Dr. Sabbir Rahman Molla">
-                            <div class="img-card-overlay"><span>Surgery</span></div>
-                        </div>
-                        <div class="img-card-body">
-                            <h5>Dr. Sabbir Rahman Molla <span class="badge bg-success ms-1">Recent</span></h5>
-                            <p>Pediatric surgery portfolio with multi-chamber practice profile.</p>
-                            <a href="project-4.html" style="display:inline-block;margin-top:10px;padding:8px 14px;border:1px solid rgba(15,76,129,.4);border-radius:25px;color:#0F4C81;text-decoration:none;font-weight:700;font-size:.82rem;background:transparent;">Tap to see detail</a>
+                <div class="pro-card wow fadeIn" data-wow-delay="0.2s">
+                    <div class="pro-card-head" onclick="toggleProject(this)">
+                        <h4>Dr. Soheli Jahan <span class="pro-badge">Recent</span></h4>
+                        <i class="fas fa-chevron-down pro-toggle-icon"></i>
+                    </div>
+                    <div class="pro-card-body">
+                        <div class="pro-card-body-inner row g-3 align-items-center">
+                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/Shantonu1.jpg" alt="Dr. Soheli Jahan"></div>
+                            <div class="col-md-7">
+                                <p class="mb-3">Dermatology and venereology consultant leading skin and allergy awareness communication.</p>
+                                <a href="project-3.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.4s">
-                    <div class="img-card h-100">
-                        <div class="img-card-img">
-                            <img src="img/portfolio/priyanka1.jpg" alt="Dr. Priyanka Rani Shil">
-                            <div class="img-card-overlay"><span>Dental</span></div>
+                <div class="pro-card wow fadeIn" data-wow-delay="0.25s">
+                    <div class="pro-card-head" onclick="toggleProject(this)">
+                        <h4>Dr. Sabbir Rahman Molla <span class="pro-badge">Recent</span></h4>
+                        <i class="fas fa-chevron-down pro-toggle-icon"></i>
+                    </div>
+                    <div class="pro-card-body">
+                        <div class="pro-card-body-inner row g-3 align-items-center">
+                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/farzana1.jpg" alt="Dr. Sabbir Rahman Molla"></div>
+                            <div class="col-md-7">
+                                <p class="mb-3">General and laparoscopic pediatric surgeon serving patients across multiple locations.</p>
+                                <a href="project-4.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
                         </div>
-                        <div class="img-card-body">
-                            <h5>Dr. Priyanka Rani Shil <span class="badge bg-success ms-1">Recent</span></h5>
-                            <p>Advanced dentistry profile with patient-first treatment coverage.</p>
-                            <a href="project-6.html" style="display:inline-block;margin-top:10px;padding:8px 14px;border:1px solid rgba(15,76,129,.4);border-radius:25px;color:#0F4C81;text-decoration:none;font-weight:700;font-size:.82rem;background:transparent;">Tap to see detail</a>
+                    </div>
+                </div>
+
+                <div class="pro-card wow fadeIn" data-wow-delay="0.3s">
+                    <div class="pro-card-head" onclick="toggleProject(this)">
+                        <h4>Dr. Priyanka Rani Shil <span class="pro-badge">Recent</span></h4>
+                        <i class="fas fa-chevron-down pro-toggle-icon"></i>
+                    </div>
+                    <div class="pro-card-body">
+                        <div class="pro-card-body-inner row g-3 align-items-center">
+                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/Rubaiyat2.jpg" alt="Dr. Priyanka Rani Shil"></div>
+                            <div class="col-md-7">
+                                <p class="mb-3">Advanced dentistry specialist delivering complete dental care and treatment planning.</p>
+                                <a href="project-6.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1050,6 +1175,12 @@
 
     <!-- Template JS -->
     <script src="js/main.js"></script>
+
+    <script>
+        function toggleProject(header) {
+            header.closest('.pro-card').classList.toggle('expanded');
+        }
+    </script>
 
 </body>
 
