@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Video Gallery – Cure n Care | Healthcare Promotional Agency</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="cure n care video gallery, healthcare videos, medical content, doctor interviews" name="keywords">
+    <meta content="Watch professional video content from our expert doctors - interviews, health education, medical tips, and patient testimonials." name="description">
+
+    <!-- Favicon -->
+    <link href="img/images/favicon.png" rel="icon" type="image/png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+    <!-- Bootstrap + Template CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+
+    <style>
+        .video-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .video-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(15, 76, 129, 0.2);
+        }
+
+        .video-card-header {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #000;
+            overflow: hidden;
+        }
+
+        .video-card-header iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, rgba(255,255,255,1), rgba(240,248,255,0.5));
+        }
+
+        .video-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: linear-gradient(135deg, var(--clr-primary), #0d5a8c);
+            color: #fff;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .video-card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .video-card-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+
+        .video-card-footer {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        .video-card-meta {
+            font-size: 0.8rem;
+            color: #999;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .video-card-watch {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, var(--clr-primary), #0d5a8c);
+            color: #fff;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .video-card-watch:hover {
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(15, 76, 129, 0.3);
+        }
+
+        .video-filter-section {
+            margin-bottom: 40px;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 991px) {
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .video-search {
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .video-search input {
+            border-radius: 25px;
+            border: 2px solid #e0e0e0;
+            padding: 12px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .video-search input:focus {
+            border-color: var(--clr-primary);
+            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========================= SPINNER ========================= -->
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-grow" style="width: 3rem; height: 3rem; color: var(--clr-primary);" role="status">
+            <span class="sr-only">Loading...</span>
+        </div>
+    </div>
+
+
+    <!-- ========================= TOPBAR ========================= -->
+    <div class="container-fluid d-none d-lg-block" style="background: var(--clr-secondary);">
+        <div class="container">
+            <div class="row py-2">
+                <div class="col-md-6">
+                    <small class="text-white-50"><i class="fas fa-envelope me-2"></i>contact@curencarebd.com</small>
+                    <small class="text-white-50 ms-4"><i class="fas fa-phone me-2"></i>01902347166</small>
+                    <small class="text-white-50 ms-3"><i class="fas fa-phone me-2"></i>01601347166</small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-white-50"><i class="fas fa-clock me-2"></i>Sun – Thu: 10:00 AM – 6:00 PM</small>
+                    <a href="https://www.youtube.com/@curencare216" target="_blank" class="text-white-50 ms-3"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.facebook.com/curencarechannel" target="_blank" class="text-white-50 ms-2"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white-50 ms-2"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================= NAVBAR ========================= -->
+    <div class="container-fluid sticky-top p-0">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <a href="index.html" class="navbar-brand me-0">
+                <h1 class="mb-0"><img src="img/global.png" alt="Cure n Care" class="brand-logo"> <span class="brand-text">Cure n Care</span></h1>
+            </a>
+            <button type="button" class="navbar-toggler me-3" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav mx-auto">
+                    <a href="index.html" class="nav-item nav-link">Home</a>
+                    <a href="about.html" class="nav-item nav-link">About</a>
+                    <a href="service.html" class="nav-item nav-link">Services</a>
+                    <a href="gallery.html" class="nav-item nav-link">Gallery</a>
+                    <a href="recent-projects.html" class="nav-item nav-link">Recent Projects</a>
+                    <a href="video-gallery.html" class="nav-item nav-link active">Video Gallery</a>
+                    <a href="appointment.html" class="nav-item nav-link">Appointment</a>
+                    <a href="contact.html" class="nav-item nav-link">Contact</a>
+                </div>
+                <a class="btn btn-primary btn-sm me-3" href="contact.html"><i class="fas fa-paper-plane me-2"></i>Get Started</a>
+            </div>
+        </nav>
+    </div>
+
+
+    <!-- ========================= PAGE HEADER ========================= -->
+    <div class="container-fluid page-header py-5 mb-5">
+        <div class="container text-center py-5">
+            <h1 class="display-4 animated slideInDown" style="font-weight:800; color:#fff;">Video Gallery - Healthcare Experts</h1>
+            <p class="text-white animated slideInUp" style="font-size: 1.1rem; margin-top: 15px;">Professional Video Content from Our Expert Doctors</p>
+            <nav aria-label="breadcrumb animated slideInDown">
+                <ol class="breadcrumb justify-content-center mb-0">
+                    <li class="breadcrumb-item"><a style="color:var(--clr-primary);" href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Video Gallery</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+
+    <!-- ========================= VIDEO GALLERY SECTION ========================= -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="text-center mb-5 wow fadeIn" data-wow-delay="0.1s">
+                <p class="section-label">Professional Content</p>
+                <h2 class="section-title">Expert Medical Videos</h2>
+                <p class="section-desc">Explore our collection of professional healthcare videos featuring expert doctors, health education, and patient success stories.</p>
+            </div>
+
+            <!-- Video Category Filter -->
+            <div class="video-filter-section wow fadeIn" data-wow-delay="0.2s">
+                <div class="text-center mb-4">
+                    <div class="d-inline-flex flex-wrap gap-2">
+                        <button class="btn btn-primary btn-sm video-filter active" data-filter="all">All Videos</button>
+                        <button class="btn btn-outline-primary btn-sm video-filter" data-filter="interviews">Doctor Interviews</button>
+                        <button class="btn btn-outline-primary btn-sm video-filter" data-filter="education">Health Education</button>
+                        <button class="btn btn-outline-primary btn-sm video-filter" data-filter="testimonials">Patient Testimonials</button>
+                        <button class="btn btn-outline-primary btn-sm video-filter" data-filter="tips">Medical Tips</button>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="video-search wow fadeIn" data-wow-delay="0.3s">
+                    <input type="text" id="videoSearch" class="form-control" placeholder="Search videos...">
+                </div>
+            </div>
+
+            <!-- Videos Grid -->
+            <div class="video-grid" id="videoGrid">
+
+                <!-- Video 1: Doctor Interview -->
+                <div class="video-item interviews wow fadeIn" data-wow-delay="0.1s">
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/HpseRtA7yD4" title="Dr. Sajia Fatema Zafar - Introduction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-card-body">
+                            <span class="video-category">Doctor Interviews</span>
+                            <h5 class="video-card-title">Dr. Sajia Fatema Zafar - Infertility Expert</h5>
+                            <p class="video-card-desc">Meet Dr. Sajia Fatema Zafar, our renowned gynecology and IVF specialist. Learn about her expertise in treating infertility and advanced reproductive care.</p>
+                            <div class="video-card-footer">
+                                <span class="video-card-meta"><i class="fas fa-calendar"></i> 2026</span>
+                                <a href="https://www.youtube.com/@curencare216" target="_blank" class="video-card-watch">Watch on YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2: Health Education -->
+                <div class="video-item education wow fadeIn" data-wow-delay="0.2s">
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/HpseRtA7yD4" title="Skin Health 101" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-card-body">
+                            <span class="video-category">Health Education</span>
+                            <h5 class="video-card-title">Skin Health 101 - With Dr. Maisha Ridwana</h5>
+                            <p class="video-card-desc">Comprehensive guide to maintaining healthy skin. Dr. Maisha Ridwana shares expert tips on skincare routines, common skin conditions, and modern treatment options.</p>
+                            <div class="video-card-footer">
+                                <span class="video-card-meta"><i class="fas fa-calendar"></i> 2026</span>
+                                <a href="https://www.youtube.com/@curencare216" target="_blank" class="video-card-watch">Watch on YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 3: Patient Testimonial -->
+                <div class="video-item testimonials wow fadeIn" data-wow-delay="0.3s">
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/HpseRtA7yD4" title="Patient Success Story" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-card-body">
+                            <span class="video-category">Patient Testimonials</span>
+                            <h5 class="video-card-title">Patient Success Story - IVF Treatment Journey</h5>
+                            <p class="video-card-desc">Hear from one of our patients about their transformative IVF treatment experience with Dr. Sajia Fatema Zafar and the Cure n Care team.</p>
+                            <div class="video-card-footer">
+                                <span class="video-card-meta"><i class="fas fa-calendar"></i> 2026</span>
+                                <a href="https://www.youtube.com/@curencare216" target="_blank" class="video-card-watch">Watch on YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 4: Medical Tips -->
+                <div class="video-item tips wow fadeIn" data-wow-delay="0.4s">
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/HpseRtA7yD4" title="Dental Care Tips" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-card-body">
+                            <span class="video-category">Medical Tips</span>
+                            <h5 class="video-card-title">Quick Dental Care Tips - Dr. Priyanka Rani Shil</h5>
+                            <p class="video-card-desc">Top 5 essential dental care tips to maintain your oral health. Dr. Priyanka Rani Shil shares professional advice for a beautiful and healthy smile.</p>
+                            <div class="video-card-footer">
+                                <span class="video-card-meta"><i class="fas fa-calendar"></i> 2026</span>
+                                <a href="https://www.youtube.com/@curencare216" target="_blank" class="video-card-watch">Watch on YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 5: Doctor Interview -->
+                <div class="video-item interviews wow fadeIn" data-wow-delay="0.5s">
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/HpseRtA7yD4" title="Dr. Nurul Alam Siddiki" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-card-body">
+                            <span class="video-category">Doctor Interviews</span>
+                            <h5 class="video-card-title">Dr. Nurul Alam Siddiki - Orthopedic Specialist</h5>
+                            <p class="video-card-desc">Join us as we interview Dr. Nurul Alam Siddiki, an experienced orthopedic and trauma consultant specializing in bone, joint, and spine care.</p>
+                            <div class="video-card-footer">
+                                <span class="video-card-meta"><i class="fas fa-calendar"></i> 2026</span>
+                                <a href="https://www.youtube.com/@curencare216" target="_blank" class="video-card-watch">Watch on YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 6: Health Education -->
+                <div class="video-item education wow fadeIn" data-wow-delay="0.6s">
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/HpseRtA7yD4" title="Orthopedic Health Guide" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-card-body">
+                            <span class="video-category">Health Education</span>
+                            <h5 class="video-card-title">Understanding Back Pain & Spine Health</h5>
+                            <p class="video-card-desc">Learn about common causes of back pain and spine-related issues. Dr. Nurul Alam Siddiki explains prevention strategies and modern treatment approaches.</p>
+                            <div class="video-card-footer">
+                                <span class="video-card-meta"><i class="fas fa-calendar"></i> 2026</span>
+                                <a href="https://www.youtube.com/@curencare216" target="_blank" class="video-card-watch">Watch on YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 7: Clinic Tour -->
+                <div class="video-item education wow fadeIn" data-wow-delay="0.7s">
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/HpseRtA7yD4" title="Clinic Tour" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-card-body">
+                            <span class="video-category">Health Education</span>
+                            <h5 class="video-card-title">Cure n Care Clinic Tour - Facilities & Services</h5>
+                            <p class="video-card-desc">Take a virtual tour of our modern healthcare facility. Discover our state-of-the-art equipment, comfortable patient areas, and comprehensive medical services.</p>
+                            <div class="video-card-footer">
+                                <span class="video-card-meta"><i class="fas fa-calendar"></i> 2026</span>
+                                <a href="https://www.youtube.com/@curencare216" target="_blank" class="video-card-watch">Watch on YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 8: Medical Tips -->
+                <div class="video-item tips wow fadeIn" data-wow-delay="0.8s">
+                    <div class="video-card">
+                        <div class="video-card-header">
+                            <iframe width="100%" height="315" src="https://www.youtube.com/embed/HpseRtA7yD4" title="Women's Health Tips" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <div class="video-card-body">
+                            <span class="video-category">Medical Tips</span>
+                            <h5 class="video-card-title">Women's Health - Essential Tips by Dr. Sahana Razzak Ali</h5>
+                            <p class="video-card-desc">Important health tips for women of all ages. Dr. Sahana Razzak Ali discusses women's wellness, preventive care, and maintaining optimal health.</p>
+                            <div class="video-card-footer">
+                                <span class="video-card-meta"><i class="fas fa-calendar"></i> 2026</span>
+                                <a href="https://www.youtube.com/@curencare216" target="_blank" class="video-card-watch">Watch on YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- No Results Message -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-film"></i>
+                <h5>No videos found</h5>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+
+            <div class="text-center mt-5 wow fadeIn" data-wow-delay="0.3s">
+                <p style="font-size: 1.05rem; color: #666; margin-bottom: 20px;">More videos coming soon! Subscribe to our channel for the latest content.</p>
+                <a href="https://www.youtube.com/@curencare216" target="_blank" class="btn btn-primary btn-lg" style="border-radius: 40px;">
+                    <i class="fab fa-youtube me-2"></i>Subscribe on YouTube
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================= CTA ========================= -->
+    <div class="container-fluid py-5">
+        <div class="container wow fadeIn" data-wow-delay="0.1s">
+            <div class="cta-banner">
+                <h2 class="mb-3" style="font-size:2rem;">Have Video Content to Share?</h2>
+                <p>Let us help create professional healthcare videos for your practice. From doctor interviews to patient testimonials, we handle it all.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <a class="btn btn-primary" href="contact.html"><i class="fas fa-paper-plane me-2"></i>Get Video Services</a>
+                    <a class="btn" href="https://www.youtube.com/@curencare216" target="_blank" style="background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:50px;"><i class="fab fa-youtube me-2"></i>Subscribe Channel</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================= FOOTER ========================= -->
+    <div class="container-fluid footer position-relative py-5 wow fadeIn" data-wow-delay="0.2s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-6 pe-lg-5">
+                    <a href="index.html" class="d-inline-block mb-3">
+                        <h3 class="text-white mb-0 d-flex align-items-center gap-2"><img src="img/global.png" alt="Logo" style="height:40px; border-radius: 8px;">Cure n Care</h3>
+                    </a>
+                    <p style="color:rgba(255,255,255,.6); line-height:1.8;">Your trusted online promotional partner for healthcare businesses. We help clinics, hospitals, and medical brands grow with professional marketing support built on integrity and results.</p>
+                    <div class="row g-3 mb-3">
+                        <div class="col-auto">
+                            <p class="mb-0" style="color:rgba(255,255,255,.5);font-size:.88rem;"><i class="fas fa-envelope me-2" style="color:var(--clr-primary);"></i>contact@curencarebd.com</p>
+                        </div>
+                        <div class="col-auto">
+                            <p class="mb-0" style="color:rgba(255,255,255,.5);font-size:.88rem;"><i class="fas fa-phone me-2" style="color:var(--clr-primary);"></i> 01902347166 | 01601347166</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2 footer-social">
+                        <a href="https://www.youtube.com/@curencare216" target="_blank"><i class="fab fa-youtube"></i></a>
+                        <a href="https://www.facebook.com/curencarechannel" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <h6 class="text-white mb-3">Our Services</h6>
+                            <a class="btn btn-link" href="service.html">Social Media Marketing</a>
+                            <a class="btn btn-link" href="service.html">Video Production</a>
+                            <a class="btn btn-link" href="service.html">Website Development</a>
+                            <a class="btn btn-link" href="service.html">Brand Identity Design</a>
+                            <a class="btn btn-link" href="service.html">Content Creation</a>
+                            <a class="btn btn-link" href="service.html">SEO Optimization</a>
+                        </div>
+                        <div class="col-6">
+                            <h6 class="text-white mb-3">Quick Links</h6>
+                            <a class="btn btn-link" href="index.html">Home</a>
+                            <a class="btn btn-link" href="about.html">About Us</a>
+                            <a class="btn btn-link" href="service.html">Services</a>
+                            <a class="btn btn-link" href="gallery.html">Gallery</a>
+                            <a class="btn btn-link" href="video-gallery.html">Video Gallery</a>
+                            <a class="btn btn-link" href="contact.html">Contact</a>
+                            <a class="btn btn-link" href="appointment.html">Book Consultation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid text-center py-3 copyright-bar">
+        <p class="mb-0" style="color:rgba(255,255,255,.4); font-size:.85rem;">&copy; 2026 <a href="index.html" style="color:rgba(255,255,255,.6);">Cure n Care</a>. All rights reserved. | Healthcare Promotional Agency</p>
+    </div>
+
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/counterup/counterup.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="lib/lightbox/js/lightbox.min.js"></script>
+    <script src="js/main.js"></script>
+
+    <!-- Video Filter & Search Script -->
+    <script>
+        $(document).ready(function() {
+            // Video filtering by category
+            $('.video-filter').on('click', function() {
+                var filterValue = $(this).attr('data-filter');
+                $('.video-filter').removeClass('btn-primary active').addClass('btn-outline-primary');
+                $(this).removeClass('btn-outline-primary').addClass('btn-primary active');
+
+                if (filterValue === 'all') {
+                    $('.video-item').fadeIn(300);
+                } else {
+                    $('.video-item').fadeOut(200);
+                    setTimeout(function() {
+                        $('.video-item.' + filterValue).fadeIn(300);
+                    }, 200);
+                }
+                updateNoResults();
+            });
+
+            // Video search functionality
+            $('#videoSearch').on('keyup', function() {
+                var searchValue = $(this).val().toLowerCase();
+                var visibleCount = 0;
+
+                $('.video-item').each(function() {
+                    var title = $(this).find('.video-card-title').text().toLowerCase();
+                    var desc = $(this).find('.video-card-desc').text().toLowerCase();
+
+                    if (title.includes(searchValue) || desc.includes(searchValue)) {
+                        $(this).fadeIn(300);
+                        visibleCount++;
+                    } else {
+                        $(this).fadeOut(200);
+                    }
+                });
+
+                updateNoResults();
+            });
+
+            function updateNoResults() {
+                var visibleCount = $('.video-item').filter(function() {
+                    return $(this).css('display') !== 'none';
+                }).length;
+
+                if (visibleCount === 0) {
+                    $('#noResults').fadeIn(300);
+                } else {
+                    $('#noResults').fadeOut(300);
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
