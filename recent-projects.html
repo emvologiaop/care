@@ -21,6 +21,8 @@
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/style.css" rel="stylesheet">
 
+    <link href="https://cdn.jsdelivr.net/npm/lightbox2@2.11.4/dist/css/lightbox.min.css" rel="stylesheet">
+
     <style>
         .pro-card {
             border: 1px solid var(--clr-border);
@@ -65,6 +67,18 @@
             margin-left: 10px;
         }
 
+        .pro-image-badge {
+            background: #0f4c81;
+            color: #fff;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
         .pro-card-body {
             max-height: 0;
             overflow: hidden;
@@ -74,7 +88,7 @@
         }
 
         .pro-card.expanded .pro-card-body {
-            max-height: 820px;
+            max-height: 2400px;
         }
 
         .pro-card-body-inner {
@@ -129,6 +143,110 @@
         .pro-card.expanded .pro-toggle-icon {
             transform: rotate(180deg);
         }
+
+        .portfolio-gallery {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .portfolio-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .portfolio-gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .portfolio-gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .portfolio-gallery-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portfolio-gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .portfolio-gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .portfolio-gallery-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .portfolio-gallery-item:hover .portfolio-gallery-icon {
+            opacity: 1;
+        }
+
+        @media (max-width: 992px) {
+            .portfolio-gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 12px;
+            }
+
+            .portfolio-gallery-item img {
+                height: 130px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .portfolio-gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 10px;
+            }
+
+            .portfolio-gallery-item img {
+                height: 100px;
+            }
+
+            .pro-card-body-inner {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .portfolio-gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+                gap: 8px;
+            }
+
+            .portfolio-gallery-item img {
+                height: 80px;
+            }
+        }
     </style>
 </head>
 
@@ -172,6 +290,7 @@
                     <a href="service.html" class="nav-item nav-link">Services</a>
                     <a href="gallery.html" class="nav-item nav-link">Gallery</a>
                     <a href="recent-projects.html" class="nav-item nav-link active">Recent Projects</a>
+                    <a href="video-gallery.html" class="nav-item nav-link">Video Gallery</a>
                     <a href="appointment.html" class="nav-item nav-link">Appointment</a>
                     <a href="contact.html" class="nav-item nav-link">Contact</a>
                 </div>
@@ -210,11 +329,43 @@
                         <i class="fas fa-chevron-down pro-toggle-icon"></i>
                     </div>
                     <div class="pro-card-body">
-                        <div class="pro-card-body-inner row g-3 align-items-center">
-                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/Jannatul1.jpg" alt="Dr. Sajia Fatema Zafar"></div>
-                            <div class="col-md-7">
+                        <div class="pro-card-body-inner">
+                            <div class="mb-3">
                                 <p class="mb-3">Infertility and IVF specialist with advanced gynecology and obstetrics expertise.</p>
                                 <a href="project-1.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
+                            <div class="portfolio-gallery">
+                                <div class="pro-image-badge"><i class="fas fa-images me-2"></i>Portfolio: 7 images</div>
+                                <div class="portfolio-gallery-grid">
+                                    <a href="img/portfolio/Jannatul1.jpg" data-lightbox="sajia" data-title="Dr. Sajia Fatema Zafar Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Jannatul1.jpg" alt="Portfolio Image 1">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Jannatul2.jpg" data-lightbox="sajia" data-title="Dr. Sajia Fatema Zafar Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Jannatul2.jpg" alt="Portfolio Image 2">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Jannatul3.jpg" data-lightbox="sajia" data-title="Dr. Sajia Fatema Zafar Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Jannatul3.jpg" alt="Portfolio Image 3">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Jannatul4.jpg" data-lightbox="sajia" data-title="Dr. Sajia Fatema Zafar Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Jannatul4.jpg" alt="Portfolio Image 4">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Jannatul5.jpg" data-lightbox="sajia" data-title="Dr. Sajia Fatema Zafar Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Jannatul5.jpg" alt="Portfolio Image 5">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Jannatul6.jpg" data-lightbox="sajia" data-title="Dr. Sajia Fatema Zafar Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Jannatul6.jpg" alt="Portfolio Image 6">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Jannatul7.jpg" data-lightbox="sajia" data-title="Dr. Sajia Fatema Zafar Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Jannatul7.jpg" alt="Portfolio Image 7">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -226,11 +377,51 @@
                         <i class="fas fa-chevron-down pro-toggle-icon"></i>
                     </div>
                     <div class="pro-card-body">
-                        <div class="pro-card-body-inner row g-3 align-items-center">
-                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/Rubaiyat1.jpg" alt="Dr. Maisha Ridwana"></div>
-                            <div class="col-md-7">
+                        <div class="pro-card-body-inner">
+                            <div class="mb-3">
                                 <p class="mb-3">Aesthetic specialist and dermato-laser surgeon focused on modern skin care treatments.</p>
                                 <a href="project-2.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
+                            <div class="portfolio-gallery">
+                                <div class="pro-image-badge"><i class="fas fa-images me-2"></i>Portfolio: 9 images</div>
+                                <div class="portfolio-gallery-grid">
+                                    <a href="img/portfolio/Rubaiyat1.jpg" data-lightbox="maisha" data-title="Dr. Maisha Ridwana Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat1.jpg" alt="Portfolio Image 1">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Rubaiyat2.jpg" data-lightbox="maisha" data-title="Dr. Maisha Ridwana Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat2.jpg" alt="Portfolio Image 2">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Rubaiyat3.jpg" data-lightbox="maisha" data-title="Dr. Maisha Ridwana Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat3.jpg" alt="Portfolio Image 3">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Rubaiyat4.jpg" data-lightbox="maisha" data-title="Dr. Maisha Ridwana Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat4.jpg" alt="Portfolio Image 4">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Rubaiyat5.jpg" data-lightbox="maisha" data-title="Dr. Maisha Ridwana Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat5.jpg" alt="Portfolio Image 5">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Rubaiyat6.jpg" data-lightbox="maisha" data-title="Dr. Maisha Ridwana Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat6.jpg" alt="Portfolio Image 6">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Rubaiyat7.jpg" data-lightbox="maisha" data-title="Dr. Maisha Ridwana Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat7.jpg" alt="Portfolio Image 7">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Rubaiyat8.jpg" data-lightbox="maisha" data-title="Dr. Maisha Ridwana Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat8.jpg" alt="Portfolio Image 8">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Rubaiyat9.jpg" data-lightbox="maisha" data-title="Dr. Maisha Ridwana Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat9.jpg" alt="Portfolio Image 9">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -242,11 +433,51 @@
                         <i class="fas fa-chevron-down pro-toggle-icon"></i>
                     </div>
                     <div class="pro-card-body">
-                        <div class="pro-card-body-inner row g-3 align-items-center">
-                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/Shantonu1.jpg" alt="Dr. Soheli Jahan"></div>
-                            <div class="col-md-7">
+                        <div class="pro-card-body-inner">
+                            <div class="mb-3">
                                 <p class="mb-3">Dermatology and venereology consultant leading skin and allergy awareness communication.</p>
                                 <a href="project-3.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
+                            <div class="portfolio-gallery">
+                                <div class="pro-image-badge"><i class="fas fa-images me-2"></i>Portfolio: 9 images</div>
+                                <div class="portfolio-gallery-grid">
+                                    <a href="img/portfolio/Shantonu1.jpg" data-lightbox="soheli" data-title="Dr. Soheli Jahan Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu1.jpg" alt="Portfolio Image 1">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu2.jpg" data-lightbox="soheli" data-title="Dr. Soheli Jahan Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu2.jpg" alt="Portfolio Image 2">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu3.jpg" data-lightbox="soheli" data-title="Dr. Soheli Jahan Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu3.jpg" alt="Portfolio Image 3">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu4.jpg" data-lightbox="soheli" data-title="Dr. Soheli Jahan Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu4.jpg" alt="Portfolio Image 4">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu5.jpg" data-lightbox="soheli" data-title="Dr. Soheli Jahan Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu5.jpg" alt="Portfolio Image 5">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu6.jpg" data-lightbox="soheli" data-title="Dr. Soheli Jahan Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu6.jpg" alt="Portfolio Image 6">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu7.jpg" data-lightbox="soheli" data-title="Dr. Soheli Jahan Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu7.jpg" alt="Portfolio Image 7">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu8.jpg" data-lightbox="soheli" data-title="Dr. Soheli Jahan Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu8.jpg" alt="Portfolio Image 8">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu9.jpg" data-lightbox="soheli" data-title="Dr. Soheli Jahan Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu9.jpg" alt="Portfolio Image 9">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -258,11 +489,47 @@
                         <i class="fas fa-chevron-down pro-toggle-icon"></i>
                     </div>
                     <div class="pro-card-body">
-                        <div class="pro-card-body-inner row g-3 align-items-center">
-                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/farzana1.jpg" alt="Dr. Sabbir Rahman Molla"></div>
-                            <div class="col-md-7">
+                        <div class="pro-card-body-inner">
+                            <div class="mb-3">
                                 <p class="mb-3">General and laparoscopic pediatric surgeon serving patients across multiple locations.</p>
                                 <a href="project-4.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
+                            <div class="portfolio-gallery">
+                                <div class="pro-image-badge"><i class="fas fa-images me-2"></i>Portfolio: 8 images</div>
+                                <div class="portfolio-gallery-grid">
+                                    <a href="img/portfolio/farzana1.jpg" data-lightbox="sabbir" data-title="Dr. Sabbir Rahman Molla Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/farzana1.jpg" alt="Portfolio Image 1">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/farzana2.jpg" data-lightbox="sabbir" data-title="Dr. Sabbir Rahman Molla Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/farzana2.jpg" alt="Portfolio Image 2">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/farzana3.jpg" data-lightbox="sabbir" data-title="Dr. Sabbir Rahman Molla Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/farzana3.jpg" alt="Portfolio Image 3">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/farzana4.jpg" data-lightbox="sabbir" data-title="Dr. Sabbir Rahman Molla Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/farzana4.jpg" alt="Portfolio Image 4">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/farzana5.jpg" data-lightbox="sabbir" data-title="Dr. Sabbir Rahman Molla Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/farzana5.jpg" alt="Portfolio Image 5">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/farzana6.jpg" data-lightbox="sabbir" data-title="Dr. Sabbir Rahman Molla Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/farzana6.jpg" alt="Portfolio Image 6">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/farzana7.jpg" data-lightbox="sabbir" data-title="Dr. Sabbir Rahman Molla Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/farzana7.jpg" alt="Portfolio Image 7">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/farzana8.jpg" data-lightbox="sabbir" data-title="Dr. Sabbir Rahman Molla Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/farzana8.jpg" alt="Portfolio Image 8">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -274,11 +541,39 @@
                         <i class="fas fa-chevron-down pro-toggle-icon"></i>
                     </div>
                     <div class="pro-card-body">
-                        <div class="pro-card-body-inner row g-3 align-items-center">
-                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/priyanka1.jpg" alt="Dr. Nurul Alam Siddiki"></div>
-                            <div class="col-md-7">
+                        <div class="pro-card-body-inner">
+                            <div class="mb-3">
                                 <p class="mb-3">Orthopedic and trauma surgery consultant specializing in bone, joint, and spine disorders.</p>
                                 <a href="project-5.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
+                            <div class="portfolio-gallery">
+                                <div class="pro-image-badge"><i class="fas fa-images me-2"></i>Portfolio: 6 images</div>
+                                <div class="portfolio-gallery-grid">
+                                    <a href="img/portfolio/priyanka1.jpg" data-lightbox="nurul" data-title="Dr. Nurul Alam Siddiki Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka1.jpg" alt="Portfolio Image 1">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/priyanka2.jpg" data-lightbox="nurul" data-title="Dr. Nurul Alam Siddiki Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka2.jpg" alt="Portfolio Image 2">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/priyanka3.jpg" data-lightbox="nurul" data-title="Dr. Nurul Alam Siddiki Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka3.jpg" alt="Portfolio Image 3">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/priyanka4.jpg" data-lightbox="nurul" data-title="Dr. Nurul Alam Siddiki Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka4.jpg" alt="Portfolio Image 4">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/priyanka5.jpg" data-lightbox="nurul" data-title="Dr. Nurul Alam Siddiki Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka5.jpg" alt="Portfolio Image 5">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/priyanka6.jpg" data-lightbox="nurul" data-title="Dr. Nurul Alam Siddiki Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka6.jpg" alt="Portfolio Image 6">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -290,11 +585,47 @@
                         <i class="fas fa-chevron-down pro-toggle-icon"></i>
                     </div>
                     <div class="pro-card-body">
-                        <div class="pro-card-body-inner row g-3 align-items-center">
-                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/Rubaiyat2.jpg" alt="Dr. Priyanka Rani Shil"></div>
-                            <div class="col-md-7">
+                        <div class="pro-card-body-inner">
+                            <div class="mb-3">
                                 <p class="mb-3">Advanced dentistry specialist delivering complete dental care and treatment planning.</p>
                                 <a href="project-6.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
+                            <div class="portfolio-gallery">
+                                <div class="pro-image-badge"><i class="fas fa-images me-2"></i>Portfolio: 8 images</div>
+                                <div class="portfolio-gallery-grid">
+                                    <a href="img/portfolio/priyanka1.jpg" data-lightbox="priyanka" data-title="Dr. Priyanka Rani Shil Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka1.jpg" alt="Portfolio Image 1">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/priyanka2.jpg" data-lightbox="priyanka" data-title="Dr. Priyanka Rani Shil Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka2.jpg" alt="Portfolio Image 2">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/priyanka3.jpg" data-lightbox="priyanka" data-title="Dr. Priyanka Rani Shil Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka3.jpg" alt="Portfolio Image 3">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/priyanka4.jpg" data-lightbox="priyanka" data-title="Dr. Priyanka Rani Shil Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka4.jpg" alt="Portfolio Image 4">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/priyanka5.jpg" data-lightbox="priyanka" data-title="Dr. Priyanka Rani Shil Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka5.jpg" alt="Portfolio Image 5">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/priyanka6.jpg" data-lightbox="priyanka" data-title="Dr. Priyanka Rani Shil Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/priyanka6.jpg" alt="Portfolio Image 6">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Rubaiyat1.jpg" data-lightbox="priyanka" data-title="Dr. Priyanka Rani Shil Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat1.jpg" alt="Portfolio Image 7">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Rubaiyat2.jpg" data-lightbox="priyanka" data-title="Dr. Priyanka Rani Shil Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Rubaiyat2.jpg" alt="Portfolio Image 8">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -306,11 +637,51 @@
                         <i class="fas fa-chevron-down pro-toggle-icon"></i>
                     </div>
                     <div class="pro-card-body">
-                        <div class="pro-card-body-inner row g-3 align-items-center">
-                            <div class="col-md-5"><img class="pro-preview-img" src="img/portfolio/Shantonu2.jpg" alt="Dr. Sahana Razzak Ali"></div>
-                            <div class="col-md-7">
+                        <div class="pro-card-body-inner">
+                            <div class="mb-3">
                                 <p class="mb-3">Senior gynecology and obstetrics consultant with focus on women's health education.</p>
                                 <a href="project-7.html" class="pro-detail-btn">Tap to see detail</a>
+                            </div>
+                            <div class="portfolio-gallery">
+                                <div class="pro-image-badge"><i class="fas fa-images me-2"></i>Portfolio: 9 images</div>
+                                <div class="portfolio-gallery-grid">
+                                    <a href="img/portfolio/Shantonu1.jpg" data-lightbox="sahana" data-title="Dr. Sahana Razzak Ali Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu1.jpg" alt="Portfolio Image 1">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu2.jpg" data-lightbox="sahana" data-title="Dr. Sahana Razzak Ali Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu2.jpg" alt="Portfolio Image 2">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu3.jpg" data-lightbox="sahana" data-title="Dr. Sahana Razzak Ali Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu3.jpg" alt="Portfolio Image 3">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu4.jpg" data-lightbox="sahana" data-title="Dr. Sahana Razzak Ali Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu4.jpg" alt="Portfolio Image 4">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu5.jpg" data-lightbox="sahana" data-title="Dr. Sahana Razzak Ali Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu5.jpg" alt="Portfolio Image 5">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu6.jpg" data-lightbox="sahana" data-title="Dr. Sahana Razzak Ali Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu6.jpg" alt="Portfolio Image 6">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu7.jpg" data-lightbox="sahana" data-title="Dr. Sahana Razzak Ali Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu7.jpg" alt="Portfolio Image 7">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu8.jpg" data-lightbox="sahana" data-title="Dr. Sahana Razzak Ali Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu8.jpg" alt="Portfolio Image 8">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                    <a href="img/portfolio/Shantonu9.jpg" data-lightbox="sahana" data-title="Dr. Sahana Razzak Ali Portfolio" class="portfolio-gallery-item">
+                                        <img src="img/portfolio/Shantonu9.jpg" alt="Portfolio Image 9">
+                                        <div class="portfolio-gallery-icon"><i class="fas fa-search-plus"></i></div>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -332,7 +703,8 @@
                         <li><a href="index.html" class="text-white-50 text-decoration-none d-block mb-2">Home</a></li>
                         <li><a href="about.html" class="text-white-50 text-decoration-none d-block mb-2">About</a></li>
                         <li><a href="service.html" class="text-white-50 text-decoration-none d-block mb-2">Services</a></li>
-                        <li><a href="gallery.html" class="text-white-50 text-decoration-none d-block">Gallery</a></li>
+                        <li><a href="gallery.html" class="text-white-50 text-decoration-none d-block mb-2">Gallery</a></li>
+                        <li><a href="video-gallery.html" class="text-white-50 text-decoration-none d-block">Video Gallery</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-3 col-md-6">
@@ -363,6 +735,7 @@
     <script src="lib/wow/wow.min.js"></script>
     <script src="lib/easing/easing.min.js"></script>
     <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightbox2@2.11.4/dist/js/lightbox.min.js"></script>
     <script src="js/main.js"></script>
 
     <script>
